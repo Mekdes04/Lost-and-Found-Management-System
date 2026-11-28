@@ -1,8 +1,4 @@
-# ==================================================
 # LOST AND FOUND MANAGEMENT SYSTEM
-# BTEC PYTHON INDIVIDUAL PROJECT
-# ==================================================
-
 # Lists to store lost and found items
 lost_items = []
 found_items = []
@@ -10,10 +6,7 @@ found_items = []
 # Shared ID counter for all registered items
 next_item_id = 1
 
-
-# ==================================================
 # DISPLAY ITEM DETAILS
-# ==================================================
 
 def display_item(item, person_type):
 
@@ -27,10 +20,7 @@ def display_item(item, person_type):
     print("Status:", item[6])
     print("--------------------------------------")
 
-
-# ==================================================
 # 1. REPORT A LOST ITEM
-# ==================================================
 
 def report_lost_item():
 
@@ -67,10 +57,8 @@ def report_lost_item():
 
         next_item_id += 1
 
-
-# ==================================================
 # 2. REGISTER A FOUND ITEM
-# ==================================================
+
 
 def register_found_item():
 
@@ -107,10 +95,7 @@ def register_found_item():
 
         next_item_id += 1
 
-
-# ==================================================
 # 3. SEARCH FOR AN ITEM
-# ==================================================
 
 def search_item():
 
@@ -153,10 +138,7 @@ def search_item():
 
         print("No matching items were found.")
 
-
-# ==================================================
 # 4. VIEW ALL LOST ITEMS
-# ==================================================
 
 def view_lost_items():
 
@@ -172,10 +154,7 @@ def view_lost_items():
 
             display_item(item, "Owner")
 
-
-# ==================================================
 # 5. VIEW ALL FOUND ITEMS
-# ==================================================
 
 def view_found_items():
 
@@ -191,10 +170,7 @@ def view_found_items():
 
             display_item(item, "Finder")
 
-
-# ==================================================
 # 6. CHECK ITEM STATUS
-# ==================================================
 
 def check_item_status():
 
@@ -227,10 +203,7 @@ def check_item_status():
 
         print("No item was found with that ID.")
 
-
-# ==================================================
 # 7. CLAIM A FOUND ITEM
-# ==================================================
 
 def claim_found_item():
 
@@ -290,10 +263,7 @@ def claim_found_item():
 
         print("No found item was registered with that ID.")
 
-
-# ==================================================
 # 8. VIEW SYSTEM STATISTICS
-# ==================================================
 
 def view_statistics():
 
@@ -327,10 +297,7 @@ def view_statistics():
 
         print("Claim Percentage: 0%")
 
-
-# ==================================================
 # MAIN MENU
-# ==================================================
 
 def main():
 
@@ -391,9 +358,5 @@ def main():
 
                 print("\nInvalid choice. Please select a number between 1 and 9.")
 
-
-# ==================================================
 # START THE PROGRAM
-# ==================================================
-
 main()
