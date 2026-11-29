@@ -1,0 +1,859 @@
+{
+  "info": {
+    "_postman_id": "598774f4-3942-40de-8015-086fccb31b90",
+    "name": "Lost and Found Management System API",
+    "description": "Prepared API requests for the Lost and Found Management System. Requests use the collection variable baseUrl. Some requests depend on earlier requests because data is stored temporarily in memory.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Account - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/create-account",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "create-account"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"mekdes123\",\n  \"secret_word\": \"ethiopia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Account - Duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/create-account",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "create-account"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"mekdes123\",\n  \"secret_word\": \"ethiopia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"mekdes123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - Wrong Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"wrong123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - Wrong Username",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"unknownuser\",\n  \"password\": \"mekdes123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Forgot Password - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/forgot-password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "forgot-password"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"secret_word\": \"ethiopia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Forgot Password - Wrong Secret",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/forgot-password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "forgot-password"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"secret_word\": \"wrong\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reset Password - Success",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reset-password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reset-password"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"secret_word\": \"ethiopia\",\n  \"new_password\": \"newpass123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"newpass123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Old password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"mekdes\",\n  \"password\": \"mekdes123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Report Lost Item \u2013 Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/report-lost-item",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "report-lost-item"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"School Backpack\",\n  \"category\": \"Bags\",\n  \"description\": \"Black backpack with notebooks\",\n  \"location\": \"School Library\",\n  \"person_name\": \"Mekdes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Found Item \u2013 Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/register-found-item",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register-found-item"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Student ID Card\",\n  \"category\": \"Documents\",\n  \"description\": \"Blue student identification card\",\n  \"location\": \"School Cafeteria\",\n  \"person_name\": \"John\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View All Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Lost Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items?item_type=lost",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items?item_type=lost"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Found Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items?item_type=found",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items?item_type=found"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find Item by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/item?item_id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "item?item_id=1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find Item by ID (2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/item?item_id=999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "item?item_id=999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/search-items?keyword=backpack",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search-items?keyword=backpack"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/update-item?item_id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "update-item?item_id=1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated School Backpack\",\n  \"category\": \"School Bags\",\n  \"description\": \"Black backpack with school books\",\n  \"location\": \"Computer Laboratory\",\n  \"person_name\": \"Mekdes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Item 2",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/update-item?item_id=999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "update-item?item_id=999"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Item\",\n  \"category\": \"Other\",\n  \"description\": \"Test update\",\n  \"location\": \"Reception\",\n  \"person_name\": \"Mekdes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Partial Update Item",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/update-item?item_id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "update-item?item_id=1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"Main School Reception\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Partial Update Item 2",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/update-item?item_id=999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "update-item?item_id=999"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"Reception\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Successful deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/delete-item?item_id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "delete-item?item_id=1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Successful deletion 2",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/delete-item?item_id=999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "delete-item?item_id=999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Found Item - Claim Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/register-found-item",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register-found-item"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Claim Test Wallet\",\n  \"category\": \"Accessories\",\n  \"description\": \"Brown wallet for claim test\",\n  \"location\": \"Cafeteria\",\n  \"person_name\": \"John\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Claim Found Item - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/claim-item?item_id=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "claim-item?item_id=3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claimer\": \"John\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Claim Found Item - Already Claimed",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/claim-item?item_id=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "claim-item?item_id=3"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claimer\": \"John\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Statistics - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/statistics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "statistics"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "View Items - Invalid Type",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items?item_type=invalid",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "items?item_type=invalid"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Report Lost Item - Missing Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/report-lost-item",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "report-lost-item"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"School Bag\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Account - Short Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/create-account",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "create-account"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"shortpassuser\",\n  \"password\": \"123\",\n  \"secret_word\": \"school\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}
