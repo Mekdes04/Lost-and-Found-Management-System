@@ -49,9 +49,8 @@ def home():
     }
 
 
-# ==========================================
 # ACCOUNT MANAGEMENT
-# ==========================================
+
 
 # FEATURE 1: Create Account
 @app.post("/create-account")
